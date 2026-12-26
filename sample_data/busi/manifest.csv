@@ -1,0 +1,3 @@
+image,mask,case_id,split,category,roi
+sample_data/busi/images/benign_137.png,sample_data/busi/masks/benign_137.png,benign_137,test,benign,
+sample_data/busi/images/benign_248.png,sample_data/busi/masks/benign_248.png,benign_248,test,benign,

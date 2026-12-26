@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smallmedseg"
+version = "0.1.0"
+description = "Small-structure medical image segmentation course project"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "Pillow>=10.1", "scipy>=1.11.4", "scikit-image>=0.25,<0.26", "torch>=2.1", "torchvision>=0.16"]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.35"]
+sam = ["segment-anything @ git+https://github.com/facebookresearch/segment-anything.git"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["smallmedseg*"]

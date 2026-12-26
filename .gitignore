@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Full raw/processed datasets & large binary weights (>100MB)
+data/downloads/
+data/raw/
+data/processed/
+checkpoints/*.pt
+checkpoints/*.pth
+outputs/*/
+!outputs/benchmark_summary.json

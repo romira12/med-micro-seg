@@ -1,0 +1,26 @@
+{
+  "dataset": "busi",
+  "image_size": 256,
+  "parameters": {
+    "feature": "local_dark",
+    "margin": 0.04,
+    "factor": 1.0,
+    "min_contrast": 0.0
+  },
+  "selection": "maximum validation group-macro Dice; first candidate breaks ties",
+  "validation_images": 117,
+  "validation_groups": 116,
+  "validation_dice": 0.37949460125581597,
+  "candidate_count": 36,
+  "manifest_sha256": "08f6e539770406b76b267e170956f760d3e4f8a8e5817fb9a9a1de4ff68f9f71",
+  "source_sha256": {
+    "smallmedseg/otsu_enhanced.py": "8a388c7756b6e32b67a0002c1abcfd13914b088b8c89d86c11d5792958ea1a4e",
+    "tools/refine_otsu.py": "675e4745af5a23948dd2364c917e79e4041e59d182ee759325ddce4a0c87498c"
+  },
+  "frozen_utc": "2026-12-17T15:43:31.256654+00:00",
+  "inference_inputs": "image and dataset only; no target mask, box, category, or supplied FOV",
+  "runner_compatibility_fix": {
+    "original_sha256": "c548ca32a4aecd4d668606ba5ac75694571110bd6f921b817227d90adefe7478",
+    "note": "Restore historical native-size PNGs to evaluation resolution and apply official FOV as in original evaluation. Algorithm and validation-selected parameters unchanged."
+  }
+}

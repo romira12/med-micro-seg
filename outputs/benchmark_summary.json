@@ -1,0 +1,2501 @@
+{
+  "generated_at_epoch": 1797928590.0244462,
+  "total_duration_seconds": 2890.961400900036,
+  "mask_recomputation_checks": 126,
+  "max_recomputation_diff": 0.0,
+  "method_order": [
+    {
+      "key": "otsu_raw",
+      "label": "Raw Otsu（原始灰度阈值）",
+      "mode": "automatic"
+    },
+    {
+      "key": "otsu_enhanced",
+      "label": "Enhanced Otsu（分任务先验增强）",
+      "mode": "automatic"
+    },
+    {
+      "key": "unet",
+      "label": "U-Net（纯CNN编码-解码）",
+      "mode": "automatic"
+    },
+    {
+      "key": "swin_unet",
+      "label": "Swin-Unet（零卷积纯Transformer）",
+      "mode": "automatic"
+    },
+    {
+      "key": "transunet",
+      "label": "TransUNet（CNN+Transformer混合）",
+      "mode": "automatic"
+    },
+    {
+      "key": "medsam_ft",
+      "label": "MedSAM-FT（解码器微调·全自动无提示）",
+      "mode": "automatic"
+    },
+    {
+      "key": "medsam_box",
+      "label": "MedSAM（预训练·真值框提示上限参考）",
+      "mode": "prompted"
+    }
+  ],
+  "datasets": {
+    "monuseg": {
+      "otsu_raw": {
+        "cases": 14,
+        "dice": 0.23534301091909496,
+        "iou": 0.1725638383774282,
+        "precision": 0.18230675391554704,
+        "recall": 0.35134755923582056,
+        "hd95": 7.726765793390064,
+        "hd95_valid_cases": 14,
+        "model": "otsu",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/monuseg/otsu_raw/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 14,
+            "dice": 0.23534301091909496,
+            "iou": 0.1725638383774282,
+            "precision": 0.18230675391554704,
+            "recall": 0.35134755923582056,
+            "hd95": 7.726765793390064,
+            "hd95_valid_cases": 14
+          },
+          "positive_all": {
+            "cases": 14,
+            "dice": 0.23534301091909496,
+            "iou": 0.1725638383774282,
+            "precision": 0.18230675391554704,
+            "recall": 0.35134755923582056,
+            "hd95": 7.726765793390064,
+            "hd95_valid_cases": 14
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 0
+          },
+          "large_ge_10pct": {
+            "cases": 14,
+            "dice": 0.23534301091909496,
+            "iou": 0.1725638383774282,
+            "precision": 0.18230675391554704,
+            "recall": 0.35134755923582056,
+            "hd95": 7.726765793390064,
+            "hd95_valid_cases": 14
+          }
+        },
+        "by_category": {},
+        "duration_seconds": 0.8732408001087606,
+        "manifest_sha256": "dc0213ae4eace70e4d9be90a133f60d0a4b3537787852404ec1b8a35c1a368ba"
+      },
+      "otsu_enhanced": {
+        "cases": 14,
+        "dice": 0.7644483851286472,
+        "iou": 0.6203160104003654,
+        "precision": 0.6897925864517159,
+        "recall": 0.8720293602523356,
+        "hd95": 3.729060618610311,
+        "hd95_valid_cases": 14,
+        "model": "otsu_enhanced",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/monuseg/otsu/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 14,
+            "dice": 0.7644483851286472,
+            "iou": 0.6203160104003654,
+            "precision": 0.6897925864517159,
+            "recall": 0.8720293602523356,
+            "hd95": 3.729060618610311,
+            "hd95_valid_cases": 14
+          },
+          "positive_all": {
+            "cases": 14,
+            "dice": 0.7644483851286472,
+            "iou": 0.6203160104003654,
+            "precision": 0.6897925864517159,
+            "recall": 0.8720293602523356,
+            "hd95": 3.729060618610311,
+            "hd95_valid_cases": 14
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 0
+          },
+          "large_ge_10pct": {
+            "cases": 14,
+            "dice": 0.7644483851286472,
+            "iou": 0.6203160104003654,
+            "precision": 0.6897925864517159,
+            "recall": 0.8720293602523356,
+            "hd95": 3.729060618610311,
+            "hd95_valid_cases": 14
+          }
+        },
+        "by_category": {},
+        "duration_seconds": 0.6877759997732937,
+        "manifest_sha256": "dc0213ae4eace70e4d9be90a133f60d0a4b3537787852404ec1b8a35c1a368ba",
+        "dataset": "monuseg",
+        "otsu_parameters": {
+          "feature": "hematoxylin",
+          "sigma": 0.7,
+          "factor": 1.0,
+          "min_size": 4
+        },
+        "inference_inputs": "image and dataset only; FOV inferred from image"
+      },
+      "unet": {
+        "cases": 14,
+        "dice": 0.8018800925584854,
+        "iou": 0.6737429837111877,
+        "precision": 0.7502457756907072,
+        "recall": 0.870261263397934,
+        "hd95": 3.742762627940136,
+        "hd95_valid_cases": 14,
+        "model": "unet",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/monuseg/unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 14,
+            "dice": 0.8018800925584854,
+            "iou": 0.6737429837111877,
+            "precision": 0.7502457756907072,
+            "recall": 0.870261263397934,
+            "hd95": 3.742762627940136,
+            "hd95_valid_cases": 14
+          },
+          "positive_all": {
+            "cases": 14,
+            "dice": 0.8018800925584854,
+            "iou": 0.6737429837111877,
+            "precision": 0.7502457756907072,
+            "recall": 0.870261263397934,
+            "hd95": 3.742762627940136,
+            "hd95_valid_cases": 14
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 0
+          },
+          "large_ge_10pct": {
+            "cases": 14,
+            "dice": 0.8018800925584854,
+            "iou": 0.6737429837111877,
+            "precision": 0.7502457756907072,
+            "recall": 0.870261263397934,
+            "hd95": 3.742762627940136,
+            "hd95_valid_cases": 14
+          }
+        },
+        "by_category": {},
+        "duration_seconds": 18.494485499802977,
+        "manifest_sha256": "dc0213ae4eace70e4d9be90a133f60d0a4b3537787852404ec1b8a35c1a368ba"
+      },
+      "swin_unet": {
+        "cases": 14,
+        "dice": 0.832662888427585,
+        "iou": 0.7141294774206514,
+        "precision": 0.8124992534164586,
+        "recall": 0.8573814621077028,
+        "hd95": 2.266089018919323,
+        "hd95_valid_cases": 14,
+        "model": "swin_unet",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/monuseg/swin_unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 14,
+            "dice": 0.832662888427585,
+            "iou": 0.7141294774206514,
+            "precision": 0.8124992534164586,
+            "recall": 0.8573814621077028,
+            "hd95": 2.266089018919323,
+            "hd95_valid_cases": 14
+          },
+          "positive_all": {
+            "cases": 14,
+            "dice": 0.832662888427585,
+            "iou": 0.7141294774206514,
+            "precision": 0.8124992534164586,
+            "recall": 0.8573814621077028,
+            "hd95": 2.266089018919323,
+            "hd95_valid_cases": 14
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 0
+          },
+          "large_ge_10pct": {
+            "cases": 14,
+            "dice": 0.832662888427585,
+            "iou": 0.7141294774206514,
+            "precision": 0.8124992534164586,
+            "recall": 0.8573814621077028,
+            "hd95": 2.266089018919323,
+            "hd95_valid_cases": 14
+          }
+        },
+        "by_category": {},
+        "duration_seconds": 3.6104901996441185,
+        "manifest_sha256": "dc0213ae4eace70e4d9be90a133f60d0a4b3537787852404ec1b8a35c1a368ba"
+      },
+      "transunet": {
+        "cases": 14,
+        "dice": 0.7930921418909784,
+        "iou": 0.668119508425484,
+        "precision": 0.741987047766841,
+        "recall": 0.8773898307952492,
+        "hd95": 3.7380155764551364,
+        "hd95_valid_cases": 14,
+        "model": "transunet",
+        "threshold": 0.4,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/monuseg/transunet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 14,
+            "dice": 0.7930921418909784,
+            "iou": 0.668119508425484,
+            "precision": 0.741987047766841,
+            "recall": 0.8773898307952492,
+            "hd95": 3.7380155764551364,
+            "hd95_valid_cases": 14
+          },
+          "positive_all": {
+            "cases": 14,
+            "dice": 0.7930921418909784,
+            "iou": 0.668119508425484,
+            "precision": 0.741987047766841,
+            "recall": 0.8773898307952492,
+            "hd95": 3.7380155764551364,
+            "hd95_valid_cases": 14
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 0
+          },
+          "large_ge_10pct": {
+            "cases": 14,
+            "dice": 0.7930921418909784,
+            "iou": 0.668119508425484,
+            "precision": 0.741987047766841,
+            "recall": 0.8773898307952492,
+            "hd95": 3.7380155764551364,
+            "hd95_valid_cases": 14
+          }
+        },
+        "by_category": {},
+        "duration_seconds": 15.837960100267082,
+        "manifest_sha256": "dc0213ae4eace70e4d9be90a133f60d0a4b3537787852404ec1b8a35c1a368ba"
+      },
+      "medsam_ft": {
+        "cases": 14,
+        "dice": 0.7603876842282773,
+        "iou": 0.6152858475566819,
+        "precision": 0.6739219087030264,
+        "recall": 0.881669539136003,
+        "hd95": 4.723926293780403,
+        "hd95_valid_cases": 14,
+        "model": "medsam_tiled",
+        "threshold": 0.4,
+        "prompt_protocol": "image-only-fixed-tiles",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/medsam_finetuned/monuseg/test/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 14,
+            "dice": 0.7603876842282773,
+            "iou": 0.6152858475566819,
+            "precision": 0.6739219087030264,
+            "recall": 0.881669539136003,
+            "hd95": 4.723926293780403,
+            "hd95_valid_cases": 14
+          },
+          "positive_all": {
+            "cases": 14,
+            "dice": 0.7603876842282773,
+            "iou": 0.6152858475566819,
+            "precision": 0.6739219087030264,
+            "recall": 0.881669539136003,
+            "hd95": 4.723926293780403,
+            "hd95_valid_cases": 14
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 0
+          },
+          "large_ge_10pct": {
+            "cases": 14,
+            "dice": 0.7603876842282773,
+            "iou": 0.6152858475566819,
+            "precision": 0.6739219087030264,
+            "recall": 0.881669539136003,
+            "hd95": 4.723926293780403,
+            "hd95_valid_cases": 14
+          }
+        },
+        "by_category": {},
+        "duration_seconds": 131.01440799981356,
+        "manifest_sha256": "dc0213ae4eace70e4d9be90a133f60d0a4b3537787852404ec1b8a35c1a368ba",
+        "dataset": "monuseg",
+        "full_image": false,
+        "tile_size": 256,
+        "tile_stride": 192,
+        "inference_inputs": "image only; fixed automatic box prompts",
+        "checkpoint": "outputs/medsam_finetuned/monuseg/best.pth",
+        "checkpoint_sha256": "ce059ff16e6a3f8005e70bcecf2d853712faf3a5f783c9aa370ed38a20f580b7",
+        "threshold_source": "validation only",
+        "test_labels_used_for_prompts": false
+      },
+      "medsam_box": {
+        "cases": 14,
+        "dice": 0.3555397111174548,
+        "iou": 0.21858308017059785,
+        "precision": 0.2203763913478442,
+        "recall": 0.9664607914334246,
+        "hd95": 81.10672987043883,
+        "hd95_valid_cases": 14,
+        "model": "medsam",
+        "threshold": 0.5,
+        "prompt_protocol": "oracle-box-from-test-mask",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/monuseg/medsam/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 14,
+            "dice": 0.3555397111174548,
+            "iou": 0.21858308017059785,
+            "precision": 0.2203763913478442,
+            "recall": 0.9664607914334246,
+            "hd95": 81.10672987043883,
+            "hd95_valid_cases": 14
+          },
+          "positive_all": {
+            "cases": 14,
+            "dice": 0.3555397111174548,
+            "iou": 0.21858308017059785,
+            "precision": 0.2203763913478442,
+            "recall": 0.9664607914334246,
+            "hd95": 81.10672987043883,
+            "hd95_valid_cases": 14
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 0
+          },
+          "large_ge_10pct": {
+            "cases": 14,
+            "dice": 0.3555397111174548,
+            "iou": 0.21858308017059785,
+            "precision": 0.2203763913478442,
+            "recall": 0.9664607914334246,
+            "hd95": 81.10672987043883,
+            "hd95_valid_cases": 14
+          }
+        },
+        "by_category": {},
+        "duration_seconds": 15.26927229994908,
+        "manifest_sha256": "dc0213ae4eace70e4d9be90a133f60d0a4b3537787852404ec1b8a35c1a368ba"
+      }
+    },
+    "drive": {
+      "otsu_raw": {
+        "cases": 3,
+        "dice": 0.001936721482390849,
+        "iou": 0.000969828028413606,
+        "precision": 0.01187144543549771,
+        "recall": 0.001081901898804937,
+        "hd95": 87.11953690598928,
+        "hd95_valid_cases": 3,
+        "model": "otsu",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 3,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/drive/otsu_raw/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 3,
+            "dice": 0.001936721482390849,
+            "iou": 0.000969828028413606,
+            "precision": 0.01187144543549771,
+            "recall": 0.001081901898804937,
+            "hd95": 87.11953690598928,
+            "hd95_valid_cases": 3
+          },
+          "positive_all": {
+            "cases": 3,
+            "dice": 0.001936721482390849,
+            "iou": 0.000969828028413606,
+            "precision": 0.01187144543549771,
+            "recall": 0.001081901898804937,
+            "hd95": 87.11953690598928,
+            "hd95_valid_cases": 3
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 1,
+            "dice": 0.0039690414764834295,
+            "iou": 0.001988466892026248,
+            "precision": 0.015337423312883436,
+            "recall": 0.0022794620469569183,
+            "hd95": 93.30058949438637,
+            "hd95_valid_cases": 1
+          },
+          "large_ge_10pct": {
+            "cases": 2,
+            "dice": 0.0009205614853445587,
+            "iou": 0.0004605085966072853,
+            "precision": 0.01013845649680485,
+            "recall": 0.0004831218247289466,
+            "hd95": 84.02901061179072,
+            "hd95_valid_cases": 2
+          }
+        },
+        "by_category": {
+          "vessel": {
+            "cases": 3,
+            "dice": 0.001936721482390849,
+            "iou": 0.000969828028413606,
+            "precision": 0.01187144543549771,
+            "recall": 0.001081901898804937,
+            "hd95": 87.11953690598928,
+            "hd95_valid_cases": 3
+          }
+        },
+        "duration_seconds": 0.15622420003637671,
+        "manifest_sha256": "8264ac8789c45a68909abc48ce645cc208e6855975fffb6f9f2ff34f445e2a47"
+      },
+      "otsu_enhanced": {
+        "cases": 3,
+        "dice": 0.6452081536728477,
+        "iou": 0.48928777218815833,
+        "precision": 0.6340032477559117,
+        "recall": 0.7247876790205638,
+        "hd95": 9.988118178735304,
+        "hd95_valid_cases": 3,
+        "model": "otsu_enhanced",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 3,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/drive/otsu/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 3,
+            "dice": 0.6452081536728477,
+            "iou": 0.48928777218815833,
+            "precision": 0.6340032477559117,
+            "recall": 0.7247876790205638,
+            "hd95": 9.988118178735304,
+            "hd95_valid_cases": 3
+          },
+          "positive_all": {
+            "cases": 3,
+            "dice": 0.6452081536728477,
+            "iou": 0.48928777218815833,
+            "precision": 0.6340032477559117,
+            "recall": 0.7247876790205638,
+            "hd95": 9.988118178735304,
+            "hd95_valid_cases": 3
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 1,
+            "dice": 0.4603367003367003,
+            "iou": 0.2989853044086774,
+            "precision": 0.32667494982318646,
+            "recall": 0.7791201276498746,
+            "hd95": 13.98209706929603,
+            "hd95_valid_cases": 1
+          },
+          "large_ge_10pct": {
+            "cases": 2,
+            "dice": 0.7376438803409214,
+            "iou": 0.5844390060778988,
+            "precision": 0.7876673967222741,
+            "recall": 0.6976214547059084,
+            "hd95": 7.991128733454943,
+            "hd95_valid_cases": 2
+          }
+        },
+        "by_category": {
+          "vessel": {
+            "cases": 3,
+            "dice": 0.6452081536728477,
+            "iou": 0.48928777218815833,
+            "precision": 0.6340032477559117,
+            "recall": 0.7247876790205638,
+            "hd95": 9.988118178735304,
+            "hd95_valid_cases": 3
+          }
+        },
+        "duration_seconds": 0.1423842003569007,
+        "manifest_sha256": "8264ac8789c45a68909abc48ce645cc208e6855975fffb6f9f2ff34f445e2a47",
+        "dataset": "drive",
+        "otsu_parameters": {
+          "feature": "black_tophat",
+          "radius": 3,
+          "clip": 0.01,
+          "factor": 0.7,
+          "min_size": 4
+        },
+        "inference_inputs": "image and dataset only; FOV inferred from image"
+      },
+      "unet": {
+        "cases": 3,
+        "dice": 0.7470432061526061,
+        "iou": 0.6012347969638338,
+        "precision": 0.7476561312723078,
+        "recall": 0.7545401436063428,
+        "hd95": 5.757016905993228,
+        "hd95_valid_cases": 3,
+        "model": "unet",
+        "threshold": 0.65,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 3,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/drive/unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 3,
+            "dice": 0.7470432061526061,
+            "iou": 0.6012347969638338,
+            "precision": 0.7476561312723078,
+            "recall": 0.7545401436063428,
+            "hd95": 5.757016905993228,
+            "hd95_valid_cases": 3
+          },
+          "positive_all": {
+            "cases": 3,
+            "dice": 0.7470432061526061,
+            "iou": 0.6012347969638338,
+            "precision": 0.7476561312723078,
+            "recall": 0.7545401436063428,
+            "hd95": 5.757016905993228,
+            "hd95_valid_cases": 3
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 1,
+            "dice": 0.64798634126745,
+            "iou": 0.47927499628584164,
+            "precision": 0.5791741472172351,
+            "recall": 0.7353544563483018,
+            "hd95": 12.206555615733702,
+            "hd95_valid_cases": 1
+          },
+          "large_ge_10pct": {
+            "cases": 2,
+            "dice": 0.7965716385951842,
+            "iou": 0.6622146973028298,
+            "precision": 0.831897123299844,
+            "recall": 0.7641329872353633,
+            "hd95": 2.53224755112299,
+            "hd95_valid_cases": 2
+          }
+        },
+        "by_category": {
+          "vessel": {
+            "cases": 3,
+            "dice": 0.7470432061526061,
+            "iou": 0.6012347969638338,
+            "precision": 0.7476561312723078,
+            "recall": 0.7545401436063428,
+            "hd95": 5.757016905993228,
+            "hd95_valid_cases": 3
+          }
+        },
+        "duration_seconds": 0.5150337996892631,
+        "manifest_sha256": "8264ac8789c45a68909abc48ce645cc208e6855975fffb6f9f2ff34f445e2a47"
+      },
+      "swin_unet": {
+        "cases": 3,
+        "dice": 0.7640284823664344,
+        "iou": 0.6200642022824571,
+        "precision": 0.7364630701938385,
+        "recall": 0.7961818371314582,
+        "hd95": 4.813435502970184,
+        "hd95_valid_cases": 3,
+        "model": "swin_unet",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 3,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/drive/swin_unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 3,
+            "dice": 0.7640284823664344,
+            "iou": 0.6200642022824571,
+            "precision": 0.7364630701938385,
+            "recall": 0.7961818371314582,
+            "hd95": 4.813435502970184,
+            "hd95_valid_cases": 3
+          },
+          "positive_all": {
+            "cases": 3,
+            "dice": 0.7640284823664344,
+            "iou": 0.6200642022824571,
+            "precision": 0.7364630701938385,
+            "recall": 0.7961818371314582,
+            "hd95": 4.813435502970184,
+            "hd95_valid_cases": 3
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 1,
+            "dice": 0.7052761747732894,
+            "iou": 0.5447309773957338,
+            "precision": 0.6435960127891668,
+            "recall": 0.7800319124686574,
+            "hd95": 10.44030650891055,
+            "hd95_valid_cases": 1
+          },
+          "large_ge_10pct": {
+            "cases": 2,
+            "dice": 0.7934046361630068,
+            "iou": 0.6577308147258185,
+            "precision": 0.7828965988961744,
+            "recall": 0.8042567994628586,
+            "hd95": 2.0,
+            "hd95_valid_cases": 2
+          }
+        },
+        "by_category": {
+          "vessel": {
+            "cases": 3,
+            "dice": 0.7640284823664344,
+            "iou": 0.6200642022824571,
+            "precision": 0.7364630701938385,
+            "recall": 0.7961818371314582,
+            "hd95": 4.813435502970184,
+            "hd95_valid_cases": 3
+          }
+        },
+        "duration_seconds": 1.1781915999017656,
+        "manifest_sha256": "8264ac8789c45a68909abc48ce645cc208e6855975fffb6f9f2ff34f445e2a47"
+      },
+      "transunet": {
+        "cases": 3,
+        "dice": 0.7632735775916301,
+        "iou": 0.6191128110310161,
+        "precision": 0.7833443196646096,
+        "recall": 0.7447584275150646,
+        "hd95": 5.714045207910317,
+        "hd95_valid_cases": 3,
+        "model": "transunet",
+        "threshold": 0.7,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 3,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/drive/transunet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 3,
+            "dice": 0.7632735775916301,
+            "iou": 0.6191128110310161,
+            "precision": 0.7833443196646096,
+            "recall": 0.7447584275150646,
+            "hd95": 5.714045207910317,
+            "hd95_valid_cases": 3
+          },
+          "positive_all": {
+            "cases": 3,
+            "dice": 0.7632735775916301,
+            "iou": 0.6191128110310161,
+            "precision": 0.7833443196646096,
+            "recall": 0.7447584275150646,
+            "hd95": 5.714045207910317,
+            "hd95_valid_cases": 3
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 1,
+            "dice": 0.7038488130905739,
+            "iou": 0.5430298719772404,
+            "precision": 0.7117222092752272,
+            "recall": 0.6961477091406428,
+            "hd95": 11.313708498984761,
+            "hd95_valid_cases": 1
+          },
+          "large_ge_10pct": {
+            "cases": 2,
+            "dice": 0.7929859598421581,
+            "iou": 0.657154280557904,
+            "precision": 0.8191553748593009,
+            "recall": 0.7690637867022754,
+            "hd95": 2.914213562373095,
+            "hd95_valid_cases": 2
+          }
+        },
+        "by_category": {
+          "vessel": {
+            "cases": 3,
+            "dice": 0.7632735775916301,
+            "iou": 0.6191128110310161,
+            "precision": 0.7833443196646096,
+            "recall": 0.7447584275150646,
+            "hd95": 5.714045207910317,
+            "hd95_valid_cases": 3
+          }
+        },
+        "duration_seconds": 0.5951821003109217,
+        "manifest_sha256": "8264ac8789c45a68909abc48ce645cc208e6855975fffb6f9f2ff34f445e2a47"
+      },
+      "medsam_ft": {
+        "cases": 3,
+        "dice": 0.6968543444757223,
+        "iou": 0.5348083583591887,
+        "precision": 0.735163637139976,
+        "recall": 0.6634369325174189,
+        "hd95": 6.489309112477574,
+        "hd95_valid_cases": 3,
+        "model": "medsam_tiled",
+        "threshold": 0.5,
+        "prompt_protocol": "image-only-fixed-tiles",
+        "averaging": "per-image macro average",
+        "split_groups": 3,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/medsam_finetuned/drive/test/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 3,
+            "dice": 0.6968543444757223,
+            "iou": 0.5348083583591887,
+            "precision": 0.735163637139976,
+            "recall": 0.6634369325174189,
+            "hd95": 6.489309112477574,
+            "hd95_valid_cases": 3
+          },
+          "positive_all": {
+            "cases": 3,
+            "dice": 0.6968543444757223,
+            "iou": 0.5348083583591887,
+            "precision": 0.735163637139976,
+            "recall": 0.6634369325174189,
+            "hd95": 6.489309112477574,
+            "hd95_valid_cases": 3
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 1,
+            "dice": 0.6998158379373849,
+            "iou": 0.5382436260623229,
+            "precision": 0.7068123692164613,
+            "recall": 0.6929564622749032,
+            "hd95": 8.0,
+            "hd95_valid_cases": 1
+          },
+          "large_ge_10pct": {
+            "cases": 2,
+            "dice": 0.6953735977448909,
+            "iou": 0.5330907245076216,
+            "precision": 0.7493392711017333,
+            "recall": 0.6486771676386769,
+            "hd95": 5.7339636687163615,
+            "hd95_valid_cases": 2
+          }
+        },
+        "by_category": {
+          "vessel": {
+            "cases": 3,
+            "dice": 0.6968543444757223,
+            "iou": 0.5348083583591887,
+            "precision": 0.735163637139976,
+            "recall": 0.6634369325174189,
+            "hd95": 6.489309112477574,
+            "hd95_valid_cases": 3
+          }
+        },
+        "duration_seconds": 33.65638429997489,
+        "manifest_sha256": "8264ac8789c45a68909abc48ce645cc208e6855975fffb6f9f2ff34f445e2a47",
+        "dataset": "drive",
+        "full_image": false,
+        "tile_size": 256,
+        "tile_stride": 192,
+        "inference_inputs": "image only; fixed automatic box prompts",
+        "checkpoint": "outputs/medsam_finetuned/drive/best.pth",
+        "checkpoint_sha256": "b594d9cd2b7cb97b287fff6f7cb142e1e9d3f394a34f81234897f650a73d52e6",
+        "threshold_source": "validation only",
+        "test_labels_used_for_prompts": false
+      },
+      "medsam_box": {
+        "cases": 3,
+        "dice": 0.19093865076635783,
+        "iou": 0.1056300982822772,
+        "precision": 0.10730411437070042,
+        "recall": 0.8804062888750687,
+        "hd95": 68.1688290007982,
+        "hd95_valid_cases": 3,
+        "model": "medsam",
+        "threshold": 0.5,
+        "prompt_protocol": "oracle-box-from-test-mask",
+        "averaging": "per-image macro average",
+        "split_groups": 3,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/drive/medsam/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 3,
+            "dice": 0.19093865076635783,
+            "iou": 0.1056300982822772,
+            "precision": 0.10730411437070042,
+            "recall": 0.8804062888750687,
+            "hd95": 68.1688290007982,
+            "hd95_valid_cases": 3
+          },
+          "positive_all": {
+            "cases": 3,
+            "dice": 0.19093865076635783,
+            "iou": 0.1056300982822772,
+            "precision": 0.10730411437070042,
+            "recall": 0.8804062888750687,
+            "hd95": 68.1688290007982,
+            "hd95_valid_cases": 3
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 1,
+            "dice": 0.169233401779603,
+            "iou": 0.09243854565847276,
+            "precision": 0.0933789684881388,
+            "recall": 0.9017551857761569,
+            "hd95": 66.5826534146606,
+            "hd95_valid_cases": 1
+          },
+          "large_ge_10pct": {
+            "cases": 2,
+            "dice": 0.2017912752597352,
+            "iou": 0.1122258745941794,
+            "precision": 0.11426668731198125,
+            "recall": 0.8697318404245247,
+            "hd95": 68.96191679386699,
+            "hd95_valid_cases": 2
+          }
+        },
+        "by_category": {
+          "vessel": {
+            "cases": 3,
+            "dice": 0.19093865076635783,
+            "iou": 0.1056300982822772,
+            "precision": 0.10730411437070042,
+            "recall": 0.8804062888750687,
+            "hd95": 68.1688290007982,
+            "hd95_valid_cases": 3
+          }
+        },
+        "duration_seconds": 3.5562468003481627,
+        "manifest_sha256": "8264ac8789c45a68909abc48ce645cc208e6855975fffb6f9f2ff34f445e2a47"
+      }
+    },
+    "busi": {
+      "otsu_raw": {
+        "zero_fp_rate": 0.0,
+        "cases": 117,
+        "dice": 0.09048082507653803,
+        "iou": 0.05250667122228907,
+        "precision": 0.062075292452999746,
+        "recall": 0.3050082598734381,
+        "hd95": 132.90581795301244,
+        "hd95_valid_cases": 97,
+        "model": "otsu",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 116,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/busi/otsu_raw/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "zero_fp_rate": 0.0,
+            "cases": 117,
+            "dice": 0.09048082507653803,
+            "iou": 0.05250667122228907,
+            "precision": 0.062075292452999746,
+            "recall": 0.3050082598734381,
+            "hd95": 132.90581795301244,
+            "hd95_valid_cases": 97
+          },
+          "positive_all": {
+            "cases": 97,
+            "dice": 0.10913666529850465,
+            "iou": 0.06333278900008063,
+            "precision": 0.07487432182475227,
+            "recall": 0.3678965608782707,
+            "hd95": 132.90581795301244,
+            "hd95_valid_cases": 97
+          },
+          "empty_normal": {
+            "zero_fp_rate": 0.0,
+            "cases": 20,
+            "dice": 0.0,
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "hd95": NaN,
+            "hd95_valid_cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 28,
+            "dice": 0.029144919982476234,
+            "iou": 0.014927183203840896,
+            "precision": 0.015143789949298733,
+            "recall": 0.4489546153068253,
+            "hd95": 167.0779059249656,
+            "hd95_valid_cases": 28
+          },
+          "small_3_to_10pct": {
+            "cases": 28,
+            "dice": 0.09180668809595426,
+            "iou": 0.04984769902731987,
+            "precision": 0.05249328405624891,
+            "recall": 0.3978585636198457,
+            "hd95": 140.6352572930874,
+            "hd95_valid_cases": 28
+          },
+          "large_ge_10pct": {
+            "cases": 41,
+            "dice": 0.17560028067704628,
+            "iou": 0.10559960562281266,
+            "precision": 0.13095051572794233,
+            "recall": 0.29207798524988954,
+            "hd95": 104.29014076431028,
+            "hd95_valid_cases": 41
+          }
+        },
+        "by_category": {
+          "benign": {
+            "cases": 65,
+            "dice": 0.10088904964141007,
+            "iou": 0.058288225742793194,
+            "precision": 0.06630181089981389,
+            "recall": 0.4053629382363201,
+            "hd95": 144.18466981358287,
+            "hd95_valid_cases": 65
+          },
+          "malignant": {
+            "cases": 32,
+            "dice": 0.12588963460197794,
+            "iou": 0.07357955811644573,
+            "precision": 0.09228723464103333,
+            "recall": 0.2917929818697332,
+            "hd95": 109.99565011122867,
+            "hd95_valid_cases": 32
+          },
+          "normal": {
+            "zero_fp_rate": 0.0,
+            "cases": 20,
+            "dice": 0.0,
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "hd95": NaN,
+            "hd95_valid_cases": 0
+          }
+        },
+        "duration_seconds": 4.18009340018034,
+        "manifest_sha256": "b3c24007fcfa8d27640ba1ccaa0e13a713508d60d56c361a5f5ffa60930405df"
+      },
+      "otsu_enhanced": {
+        "zero_fp_rate": 0.0,
+        "cases": 117,
+        "dice": 0.3262111129433976,
+        "iou": 0.25687551922230295,
+        "precision": 0.5033377230179097,
+        "recall": 0.2934703773552693,
+        "hd95": 64.36831559179925,
+        "hd95_valid_cases": 97,
+        "model": "otsu_enhanced",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 116,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/busi/otsu/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "zero_fp_rate": 0.0,
+            "cases": 117,
+            "dice": 0.3262111129433976,
+            "iou": 0.25687551922230295,
+            "precision": 0.5033377230179097,
+            "recall": 0.2934703773552693,
+            "hd95": 64.36831559179925,
+            "hd95_valid_cases": 97
+          },
+          "positive_all": {
+            "cases": 97,
+            "dice": 0.3934711362306961,
+            "iou": 0.3098395438042211,
+            "precision": 0.6071186968360355,
+            "recall": 0.353979733510995,
+            "hd95": 64.36831559179925,
+            "hd95_valid_cases": 97
+          },
+          "empty_normal": {
+            "zero_fp_rate": 0.0,
+            "cases": 20,
+            "dice": 0.0,
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "hd95": NaN,
+            "hd95_valid_cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 28,
+            "dice": 0.47968402119071335,
+            "iou": 0.41122724084392254,
+            "precision": 0.4981535840145551,
+            "recall": 0.49736836421788916,
+            "hd95": 50.03108036704646,
+            "hd95_valid_cases": 28
+          },
+          "small_3_to_10pct": {
+            "cases": 28,
+            "dice": 0.39787936692847,
+            "iou": 0.3286776617293611,
+            "precision": 0.4614275773835339,
+            "recall": 0.3735608849997018,
+            "hd95": 65.07650778109364,
+            "hd95_valid_cases": 28
+          },
+          "large_ge_10pct": {
+            "cases": 41,
+            "dice": 0.3315835450497656,
+            "iou": 0.22773410919408546,
+            "precision": 0.7810302700963158,
+            "recall": 0.24268329688960885,
+            "hd95": 73.67595473796594,
+            "hd95_valid_cases": 41
+          }
+        },
+        "by_category": {
+          "benign": {
+            "cases": 65,
+            "dice": 0.4250377127834152,
+            "iou": 0.34872633198303976,
+            "precision": 0.5395470340975027,
+            "recall": 0.40836630294949816,
+            "hd95": 59.05758426998901,
+            "hd95_valid_cases": 65
+          },
+          "malignant": {
+            "cases": 32,
+            "dice": 0.3293515276079857,
+            "iou": 0.23085075531599553,
+            "precision": 0.7443736367736803,
+            "recall": 0.24350701433903527,
+            "hd95": 75.15573858922627,
+            "hd95_valid_cases": 32
+          },
+          "normal": {
+            "zero_fp_rate": 0.0,
+            "cases": 20,
+            "dice": 0.0,
+            "iou": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "hd95": NaN,
+            "hd95_valid_cases": 0
+          }
+        },
+        "duration_seconds": 8.413624800276011,
+        "manifest_sha256": "b3c24007fcfa8d27640ba1ccaa0e13a713508d60d56c361a5f5ffa60930405df",
+        "dataset": "busi",
+        "otsu_parameters": {
+          "feature": "local_dark",
+          "margin": 0.04,
+          "factor": 1.0,
+          "min_contrast": 0.0
+        },
+        "inference_inputs": "image and dataset only; FOV inferred from image"
+      },
+      "unet": {
+        "zero_fp_rate": 0.75,
+        "cases": 117,
+        "dice": 0.6537295022552999,
+        "iou": 0.5837309485021773,
+        "precision": 0.727642173157781,
+        "recall": 0.6698664299396638,
+        "hd95": 34.02028776997962,
+        "hd95_valid_cases": 106,
+        "model": "unet",
+        "threshold": 0.3,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 116,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/busi/unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "zero_fp_rate": 0.75,
+            "cases": 117,
+            "dice": 0.6537295022552999,
+            "iou": 0.5837309485021773,
+            "precision": 0.727642173157781,
+            "recall": 0.6698664299396638,
+            "hd95": 34.02028776997962,
+            "hd95_valid_cases": 106
+          },
+          "positive_all": {
+            "cases": 97,
+            "dice": 0.6338799150914441,
+            "iou": 0.5494486698428324,
+            "precision": 0.7230323119531998,
+            "recall": 0.6533440443602131,
+            "hd95": 39.62802751228396,
+            "hd95_valid_cases": 91
+          },
+          "empty_normal": {
+            "zero_fp_rate": 0.75,
+            "cases": 20,
+            "dice": 0.75,
+            "iou": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "hd95": 0.0,
+            "hd95_valid_cases": 15
+          },
+          "micro_lt_3pct": {
+            "cases": 28,
+            "dice": 0.7607038186737529,
+            "iou": 0.6656454262840732,
+            "precision": 0.7421542978727113,
+            "recall": 0.8568212521616241,
+            "hd95": 28.377180811816963,
+            "hd95_valid_cases": 27
+          },
+          "small_3_to_10pct": {
+            "cases": 28,
+            "dice": 0.5432245061141726,
+            "iou": 0.4793915839919355,
+            "precision": 0.6213830092275474,
+            "recall": 0.5625015811552564,
+            "hd95": 42.50037873492364,
+            "hd95_valid_cases": 26
+          },
+          "large_ge_10pct": {
+            "cases": 41,
+            "dice": 0.6091794797514188,
+            "iou": 0.5179386509030857,
+            "precision": 0.7793924307476375,
+            "recall": 0.5764227553675128,
+            "hd95": 45.65675722607282,
+            "hd95_valid_cases": 38
+          }
+        },
+        "by_category": {
+          "benign": {
+            "cases": 65,
+            "dice": 0.6875010377913565,
+            "iou": 0.612192599523217,
+            "precision": 0.7212410840781552,
+            "recall": 0.7259348386313075,
+            "hd95": 34.22784338681643,
+            "hd95_valid_cases": 61
+          },
+          "malignant": {
+            "cases": 32,
+            "dice": 0.5249620096072474,
+            "iou": 0.42200006267955126,
+            "precision": 0.726670743574384,
+            "recall": 0.5058939934970526,
+            "hd95": 50.608401900734556,
+            "hd95_valid_cases": 30
+          },
+          "normal": {
+            "zero_fp_rate": 0.75,
+            "cases": 20,
+            "dice": 0.75,
+            "iou": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "hd95": 0.0,
+            "hd95_valid_cases": 15
+          }
+        },
+        "duration_seconds": 3.26436709985137,
+        "manifest_sha256": "b3c24007fcfa8d27640ba1ccaa0e13a713508d60d56c361a5f5ffa60930405df"
+      },
+      "swin_unet": {
+        "zero_fp_rate": 0.5,
+        "cases": 117,
+        "dice": 0.6872845447380577,
+        "iou": 0.6132738850462692,
+        "precision": 0.756223115475912,
+        "recall": 0.6838798104169728,
+        "hd95": 25.272988846733117,
+        "hd95_valid_cases": 105,
+        "model": "swin_unet",
+        "threshold": 0.65,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 116,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/busi/swin_unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "zero_fp_rate": 0.5,
+            "cases": 117,
+            "dice": 0.6872845447380577,
+            "iou": 0.6132738850462692,
+            "precision": 0.756223115475912,
+            "recall": 0.6838798104169728,
+            "hd95": 25.272988846733117,
+            "hd95_valid_cases": 105
+          },
+          "positive_all": {
+            "cases": 97,
+            "dice": 0.7258999147871419,
+            "iou": 0.6366293252619949,
+            "precision": 0.8090526238214608,
+            "recall": 0.7217931733895444,
+            "hd95": 27.933303462178714,
+            "hd95_valid_cases": 95
+          },
+          "empty_normal": {
+            "zero_fp_rate": 0.5,
+            "cases": 20,
+            "dice": 0.5,
+            "iou": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "hd95": 0.0,
+            "hd95_valid_cases": 10
+          },
+          "micro_lt_3pct": {
+            "cases": 28,
+            "dice": 0.8376597398991051,
+            "iou": 0.7461840357986961,
+            "precision": 0.8470154371455871,
+            "recall": 0.8466076977408344,
+            "hd95": 9.143312950039071,
+            "hd95_valid_cases": 28
+          },
+          "small_3_to_10pct": {
+            "cases": 28,
+            "dice": 0.6733296167906447,
+            "iou": 0.5902084799804729,
+            "precision": 0.7262490531941527,
+            "recall": 0.7000227223158823,
+            "hd95": 35.923013690058966,
+            "hd95_valid_cases": 27
+          },
+          "large_ge_10pct": {
+            "cases": 41,
+            "dice": 0.6854777987082872,
+            "iou": 0.593513514843824,
+            "precision": 0.8396755800285118,
+            "recall": 0.6514216111511646,
+            "hd95": 35.693242416857274,
+            "hd95_valid_cases": 40
+          }
+        },
+        "by_category": {
+          "benign": {
+            "cases": 65,
+            "dice": 0.779865338659158,
+            "iou": 0.6970580370100742,
+            "precision": 0.8422567009283922,
+            "recall": 0.7740742199124307,
+            "hd95": 19.345703366989973,
+            "hd95_valid_cases": 64
+          },
+          "malignant": {
+            "cases": 32,
+            "dice": 0.6162826475471094,
+            "iou": 0.5138835045237091,
+            "precision": 0.7416068421980064,
+            "recall": 0.615597297639932,
+            "hd95": 45.66254236837481,
+            "hd95_valid_cases": 31
+          },
+          "normal": {
+            "zero_fp_rate": 0.5,
+            "cases": 20,
+            "dice": 0.5,
+            "iou": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "hd95": 0.0,
+            "hd95_valid_cases": 10
+          }
+        },
+        "duration_seconds": 5.328044400084764,
+        "manifest_sha256": "b3c24007fcfa8d27640ba1ccaa0e13a713508d60d56c361a5f5ffa60930405df"
+      },
+      "transunet": {
+        "zero_fp_rate": 0.75,
+        "cases": 117,
+        "dice": 0.7751335038761912,
+        "iou": 0.7079357802078291,
+        "precision": 0.8173530121973873,
+        "recall": 0.7768646267942992,
+        "hd95": 22.55290814695499,
+        "hd95_valid_cases": 111,
+        "model": "transunet",
+        "threshold": 0.65,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 116,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/busi/transunet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "zero_fp_rate": 0.75,
+            "cases": 117,
+            "dice": 0.7751335038761912,
+            "iou": 0.7079357802078291,
+            "precision": 0.8173530121973873,
+            "recall": 0.7768646267942992,
+            "hd95": 22.55290814695499,
+            "hd95_valid_cases": 111
+          },
+          "positive_all": {
+            "cases": 97,
+            "dice": 0.7803156696238595,
+            "iou": 0.6992627451991341,
+            "precision": 0.831240231207158,
+            "recall": 0.7824037251024021,
+            "hd95": 26.07680004491671,
+            "hd95_valid_cases": 96
+          },
+          "empty_normal": {
+            "zero_fp_rate": 0.75,
+            "cases": 20,
+            "dice": 0.75,
+            "iou": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "hd95": 0.0,
+            "hd95_valid_cases": 15
+          },
+          "micro_lt_3pct": {
+            "cases": 28,
+            "dice": 0.8733745796393421,
+            "iou": 0.8004391632046508,
+            "precision": 0.8664368226866843,
+            "recall": 0.8877850953700465,
+            "hd95": 7.484283499031413,
+            "hd95_valid_cases": 28
+          },
+          "small_3_to_10pct": {
+            "cases": 28,
+            "dice": 0.7261996677341005,
+            "iou": 0.6494725643896135,
+            "precision": 0.7468097352772213,
+            "recall": 0.7642441042751409,
+            "hd95": 30.45031553619978,
+            "hd95_valid_cases": 27
+          },
+          "large_ge_10pct": {
+            "cases": 41,
+            "dice": 0.7537205128550729,
+            "iou": 0.664169705162844,
+            "precision": 0.8648633854659745,
+            "recall": 0.7228376523138478,
+            "hd95": 35.8940084600422,
+            "hd95_valid_cases": 41
+          }
+        },
+        "by_category": {
+          "benign": {
+            "cases": 65,
+            "dice": 0.8312091273966807,
+            "iou": 0.7618172584120839,
+            "precision": 0.8671768667617518,
+            "recall": 0.8267630000989059,
+            "hd95": 14.559580021186703,
+            "hd95_valid_cases": 64
+          },
+          "malignant": {
+            "cases": 32,
+            "dice": 0.6769383335228162,
+            "iou": 0.5721988902353294,
+            "precision": 0.7582439402368891,
+            "recall": 0.6922989477657541,
+            "hd95": 49.111240092376725,
+            "hd95_valid_cases": 32
+          },
+          "normal": {
+            "zero_fp_rate": 0.75,
+            "cases": 20,
+            "dice": 0.75,
+            "iou": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "hd95": 0.0,
+            "hd95_valid_cases": 15
+          }
+        },
+        "duration_seconds": 3.492673000320792,
+        "manifest_sha256": "b3c24007fcfa8d27640ba1ccaa0e13a713508d60d56c361a5f5ffa60930405df"
+      },
+      "medsam_ft": {
+        "zero_fp_rate": 0.8,
+        "cases": 117,
+        "dice": 0.6733294341494898,
+        "iou": 0.6046715461098727,
+        "precision": 0.7494469894271383,
+        "recall": 0.6727216401209318,
+        "hd95": 24.545027162443212,
+        "hd95_valid_cases": 104,
+        "model": "medsam_tiled",
+        "threshold": 0.4,
+        "prompt_protocol": "image-only-full-frame",
+        "averaging": "per-image macro average",
+        "split_groups": 116,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/medsam_finetuned/busi/test/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "zero_fp_rate": 0.8,
+            "cases": 117,
+            "dice": 0.6733294341494898,
+            "iou": 0.6046715461098727,
+            "precision": 0.7494469894271383,
+            "recall": 0.6727216401209318,
+            "hd95": 24.545027162443212,
+            "hd95_valid_cases": 104
+          },
+          "positive_all": {
+            "cases": 97,
+            "dice": 0.6472117917060856,
+            "iou": 0.5643976380912898,
+            "precision": 0.7390236882780946,
+            "recall": 0.646478679321124,
+            "hd95": 29.007759373796524,
+            "hd95_valid_cases": 88
+          },
+          "empty_normal": {
+            "zero_fp_rate": 0.8,
+            "cases": 20,
+            "dice": 0.8,
+            "iou": 0.8,
+            "precision": 0.8,
+            "recall": 0.8,
+            "hd95": 0.0,
+            "hd95_valid_cases": 16
+          },
+          "micro_lt_3pct": {
+            "cases": 28,
+            "dice": 0.6513361822165303,
+            "iou": 0.5859455844850681,
+            "precision": 0.7176471589510066,
+            "recall": 0.6521294444665866,
+            "hd95": 11.77862379028779,
+            "hd95_valid_cases": 24
+          },
+          "small_3_to_10pct": {
+            "cases": 28,
+            "dice": 0.5942610751647924,
+            "iou": 0.5164364406593703,
+            "precision": 0.6578206376905128,
+            "recall": 0.6312949435876113,
+            "hd95": 36.97045428560063,
+            "hd95_valid_cases": 26
+          },
+          "large_ge_10pct": {
+            "cases": 41,
+            "dice": 0.6805565997271527,
+            "iou": 0.5824359558734349,
+            "precision": 0.8090780355368936,
+            "recall": 0.652989000698329,
+            "hd95": 34.44115901319923,
+            "hd95_valid_cases": 38
+          }
+        },
+        "by_category": {
+          "benign": {
+            "cases": 65,
+            "dice": 0.6786320966191495,
+            "iou": 0.6132775943940706,
+            "precision": 0.7500297595718559,
+            "recall": 0.6709073905785243,
+            "hd95": 19.41192426420871,
+            "hd95_valid_cases": 57
+          },
+          "malignant": {
+            "cases": 32,
+            "dice": 0.5833892973514246,
+            "iou": 0.46511022685126646,
+            "precision": 0.7166676059626425,
+            "recall": 0.5968578595795294,
+            "hd95": 46.65171425271604,
+            "hd95_valid_cases": 31
+          },
+          "normal": {
+            "zero_fp_rate": 0.8,
+            "cases": 20,
+            "dice": 0.8,
+            "iou": 0.8,
+            "precision": 0.8,
+            "recall": 0.8,
+            "hd95": 0.0,
+            "hd95_valid_cases": 16
+          }
+        },
+        "duration_seconds": 23.284747099969536,
+        "manifest_sha256": "b3c24007fcfa8d27640ba1ccaa0e13a713508d60d56c361a5f5ffa60930405df",
+        "dataset": "busi",
+        "full_image": true,
+        "tile_size": 0,
+        "tile_stride": 0,
+        "inference_inputs": "image only; fixed automatic box prompts",
+        "checkpoint": "outputs/medsam_finetuned/busi/best.pth",
+        "checkpoint_sha256": "59ea204223c89315befbcd89c793d65a351c9fbc6d46e36e9f1b844d5dd8805a",
+        "threshold_source": "validation only",
+        "test_labels_used_for_prompts": false
+      },
+      "medsam_box": {
+        "zero_fp_rate": 1.0,
+        "cases": 117,
+        "dice": 0.948266126470738,
+        "iou": 0.9051540355044262,
+        "precision": 0.955412927530426,
+        "recall": 0.9436197140120001,
+        "hd95": 4.769564677300318,
+        "hd95_valid_cases": 117,
+        "model": "medsam",
+        "threshold": 0.5,
+        "prompt_protocol": "oracle-box-from-test-mask",
+        "averaging": "per-image macro average",
+        "split_groups": 116,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/busi/medsam/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "zero_fp_rate": 1.0,
+            "cases": 117,
+            "dice": 0.948266126470738,
+            "iou": 0.9051540355044262,
+            "precision": 0.955412927530426,
+            "recall": 0.9436197140120001,
+            "hd95": 4.769564677300318,
+            "hd95_valid_cases": 117
+          },
+          "positive_all": {
+            "cases": 97,
+            "dice": 0.9375993484234677,
+            "iou": 0.8855981665362667,
+            "precision": 0.9462197167119569,
+            "recall": 0.9319949127773609,
+            "hd95": 5.752980074681828,
+            "hd95_valid_cases": 97
+          },
+          "empty_normal": {
+            "zero_fp_rate": 1.0,
+            "cases": 20,
+            "dice": 1.0,
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "hd95": 0.0,
+            "hd95_valid_cases": 20
+          },
+          "micro_lt_3pct": {
+            "cases": 28,
+            "dice": 0.939501639315847,
+            "iou": 0.887753227672966,
+            "precision": 0.9524436212379376,
+            "recall": 0.930022415104479,
+            "hd95": 2.4432625048120955,
+            "hd95_valid_cases": 28
+          },
+          "small_3_to_10pct": {
+            "cases": 28,
+            "dice": 0.9283533781746953,
+            "iou": 0.8726979724997616,
+            "precision": 0.9219235543006563,
+            "recall": 0.9380935042528356,
+            "hd95": 5.068908090418742,
+            "hd95_valid_cases": 28
+          },
+          "large_ge_10pct": {
+            "cases": 41,
+            "dice": 0.9426145440814921,
+            "iou": 0.8929363060775969,
+            "precision": 0.9585617464872976,
+            "recall": 0.9291770926194926,
+            "hd95": 8.480446111650581,
+            "hd95_valid_cases": 41
+          }
+        },
+        "by_category": {
+          "benign": {
+            "cases": 65,
+            "dice": 0.9449994660566035,
+            "iou": 0.8986085932714744,
+            "precision": 0.9583750026359997,
+            "recall": 0.9340571197004803,
+            "hd95": 4.33328136401768,
+            "hd95_valid_cases": 65
+          },
+          "malignant": {
+            "cases": 32,
+            "dice": 0.9225678594811606,
+            "iou": 0.8591707372303756,
+            "precision": 0.9215292921787459,
+            "recall": 0.9278060549647746,
+            "hd95": 8.636743080718375,
+            "hd95_valid_cases": 32
+          },
+          "normal": {
+            "zero_fp_rate": 1.0,
+            "cases": 20,
+            "dice": 1.0,
+            "iou": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "hd95": 0.0,
+            "hd95_valid_cases": 20
+          }
+        },
+        "duration_seconds": 109.82289529964328,
+        "manifest_sha256": "b3c24007fcfa8d27640ba1ccaa0e13a713508d60d56c361a5f5ffa60930405df"
+      }
+    },
+    "chase_db1_zeroshot": {
+      "otsu_raw": {
+        "cases": 28,
+        "dice": 0.06951438840927392,
+        "iou": 0.03653253736089456,
+        "precision": 0.10551813123864166,
+        "recall": 0.09362290635563954,
+        "hd95": 86.12133767929197,
+        "hd95_valid_cases": 28,
+        "model": "otsu",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/chase_db1/otsu_raw/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 28,
+            "dice": 0.06951438840927392,
+            "iou": 0.03653253736089456,
+            "precision": 0.10551813123864166,
+            "recall": 0.09362290635563954,
+            "hd95": 86.12133767929197,
+            "hd95_valid_cases": 28
+          },
+          "positive_all": {
+            "cases": 28,
+            "dice": 0.06951438840927392,
+            "iou": 0.03653253736089456,
+            "precision": 0.10551813123864166,
+            "recall": 0.09362290635563954,
+            "hd95": 86.12133767929197,
+            "hd95_valid_cases": 28
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 12,
+            "dice": 0.054531293678390526,
+            "iou": 0.028657224100555326,
+            "precision": 0.06672478345782128,
+            "recall": 0.10792657416823699,
+            "hd95": 88.01091781569801,
+            "hd95_valid_cases": 12
+          },
+          "large_ge_10pct": {
+            "cases": 16,
+            "dice": 0.08075170945743647,
+            "iou": 0.04243902230614899,
+            "precision": 0.13461314207425693,
+            "recall": 0.08289515549619145,
+            "hd95": 84.70415257698744,
+            "hd95_valid_cases": 16
+          }
+        },
+        "by_category": {
+          "vessel_cross_center": {
+            "cases": 28,
+            "dice": 0.06951438840927392,
+            "iou": 0.03653253736089456,
+            "precision": 0.10551813123864166,
+            "recall": 0.09362290635563954,
+            "hd95": 86.12133767929197,
+            "hd95_valid_cases": 28
+          }
+        },
+        "duration_seconds": 0.7648018999025226,
+        "manifest_sha256": "9c0a3f9e5840784a548174921694d9d590ae08fd75c0b7eade883081e7c17a62"
+      },
+      "otsu_enhanced": {
+        "cases": 28,
+        "dice": 0.6502290462277266,
+        "iou": 0.4835514307536376,
+        "precision": 0.579142923995101,
+        "recall": 0.7512539155235264,
+        "hd95": 8.478375017699621,
+        "hd95_valid_cases": 28,
+        "model": "otsu_enhanced",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/chase_db1/otsu/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 28,
+            "dice": 0.6502290462277266,
+            "iou": 0.4835514307536376,
+            "precision": 0.579142923995101,
+            "recall": 0.7512539155235264,
+            "hd95": 8.478375017699621,
+            "hd95_valid_cases": 28
+          },
+          "positive_all": {
+            "cases": 28,
+            "dice": 0.6502290462277266,
+            "iou": 0.4835514307536376,
+            "precision": 0.579142923995101,
+            "recall": 0.7512539155235264,
+            "hd95": 8.478375017699621,
+            "hd95_valid_cases": 28
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 12,
+            "dice": 0.6100861498856794,
+            "iou": 0.44021018945383555,
+            "precision": 0.5137403728792463,
+            "recall": 0.7598759222799139,
+            "hd95": 9.52270106705419,
+            "hd95_valid_cases": 12
+          },
+          "large_ge_10pct": {
+            "cases": 16,
+            "dice": 0.6803362184842621,
+            "iou": 0.5160573617284892,
+            "precision": 0.6281948373319921,
+            "recall": 0.744787410456236,
+            "hd95": 7.695130480683695,
+            "hd95_valid_cases": 16
+          }
+        },
+        "by_category": {
+          "vessel_cross_center": {
+            "cases": 28,
+            "dice": 0.6502290462277266,
+            "iou": 0.4835514307536376,
+            "precision": 0.579142923995101,
+            "recall": 0.7512539155235264,
+            "hd95": 8.478375017699621,
+            "hd95_valid_cases": 28
+          }
+        },
+        "duration_seconds": 0.8485338999889791,
+        "manifest_sha256": "9c0a3f9e5840784a548174921694d9d590ae08fd75c0b7eade883081e7c17a62",
+        "dataset": "drive",
+        "otsu_parameters": {
+          "feature": "black_tophat",
+          "radius": 3,
+          "clip": 0.01,
+          "factor": 0.7,
+          "min_size": 4
+        },
+        "inference_inputs": "image and dataset only; FOV inferred from image"
+      },
+      "unet": {
+        "cases": 28,
+        "dice": 0.6954105790129568,
+        "iou": 0.5369757756427928,
+        "precision": 0.7708567721030686,
+        "recall": 0.6455822747935288,
+        "hd95": 7.562255717173791,
+        "hd95_valid_cases": 28,
+        "model": "unet",
+        "threshold": 0.65,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/chase_db1/unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 28,
+            "dice": 0.6954105790129568,
+            "iou": 0.5369757756427928,
+            "precision": 0.7708567721030686,
+            "recall": 0.6455822747935288,
+            "hd95": 7.562255717173791,
+            "hd95_valid_cases": 28
+          },
+          "positive_all": {
+            "cases": 28,
+            "dice": 0.6954105790129568,
+            "iou": 0.5369757756427928,
+            "precision": 0.7708567721030686,
+            "recall": 0.6455822747935288,
+            "hd95": 7.562255717173791,
+            "hd95_valid_cases": 28
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 12,
+            "dice": 0.6650299041304525,
+            "iou": 0.5015384940912716,
+            "precision": 0.7289589476687409,
+            "recall": 0.6246118771342822,
+            "hd95": 9.868582049613913,
+            "hd95_valid_cases": 12
+          },
+          "large_ge_10pct": {
+            "cases": 16,
+            "dice": 0.7181960851748348,
+            "iou": 0.5635537368064336,
+            "precision": 0.8022801404288142,
+            "recall": 0.6613100730379639,
+            "hd95": 5.832510967843698,
+            "hd95_valid_cases": 16
+          }
+        },
+        "by_category": {
+          "vessel_cross_center": {
+            "cases": 28,
+            "dice": 0.6954105790129568,
+            "iou": 0.5369757756427928,
+            "precision": 0.7708567721030686,
+            "recall": 0.6455822747935288,
+            "hd95": 7.562255717173791,
+            "hd95_valid_cases": 28
+          }
+        },
+        "duration_seconds": 2.5276770000346005,
+        "manifest_sha256": "9c0a3f9e5840784a548174921694d9d590ae08fd75c0b7eade883081e7c17a62"
+      },
+      "swin_unet": {
+        "cases": 28,
+        "dice": 0.7449516973868748,
+        "iou": 0.594368356718838,
+        "precision": 0.7233571894108966,
+        "recall": 0.774011621019227,
+        "hd95": 3.455727147193998,
+        "hd95_valid_cases": 28,
+        "model": "swin_unet",
+        "threshold": 0.5,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/chase_db1/swin_unet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 28,
+            "dice": 0.7449516973868748,
+            "iou": 0.594368356718838,
+            "precision": 0.7233571894108966,
+            "recall": 0.774011621019227,
+            "hd95": 3.455727147193998,
+            "hd95_valid_cases": 28
+          },
+          "positive_all": {
+            "cases": 28,
+            "dice": 0.7449516973868748,
+            "iou": 0.594368356718838,
+            "precision": 0.7233571894108966,
+            "recall": 0.774011621019227,
+            "hd95": 3.455727147193998,
+            "hd95_valid_cases": 28
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 12,
+            "dice": 0.7221668085186076,
+            "iou": 0.5655799435884842,
+            "precision": 0.6771252153955847,
+            "recall": 0.7818082634343769,
+            "hd95": 3.6070461400902496,
+            "hd95_valid_cases": 12
+          },
+          "large_ge_10pct": {
+            "cases": 16,
+            "dice": 0.7620403640380755,
+            "iou": 0.6159596665666034,
+            "precision": 0.7580311699223801,
+            "recall": 0.7681641392078645,
+            "hd95": 3.342237902521809,
+            "hd95_valid_cases": 16
+          }
+        },
+        "by_category": {
+          "vessel_cross_center": {
+            "cases": 28,
+            "dice": 0.7449516973868748,
+            "iou": 0.594368356718838,
+            "precision": 0.7233571894108966,
+            "recall": 0.774011621019227,
+            "hd95": 3.455727147193998,
+            "hd95_valid_cases": 28
+          }
+        },
+        "duration_seconds": 2.7793966997414827,
+        "manifest_sha256": "9c0a3f9e5840784a548174921694d9d590ae08fd75c0b7eade883081e7c17a62"
+      },
+      "transunet": {
+        "cases": 28,
+        "dice": 0.7424293205031395,
+        "iou": 0.5914854098109975,
+        "precision": 0.7474583986909806,
+        "recall": 0.7401296834827061,
+        "hd95": 4.558599531870961,
+        "hd95_valid_cases": 28,
+        "model": "transunet",
+        "threshold": 0.7,
+        "prompt_protocol": "none",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/chase_db1/transunet/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 28,
+            "dice": 0.7424293205031395,
+            "iou": 0.5914854098109975,
+            "precision": 0.7474583986909806,
+            "recall": 0.7401296834827061,
+            "hd95": 4.558599531870961,
+            "hd95_valid_cases": 28
+          },
+          "positive_all": {
+            "cases": 28,
+            "dice": 0.7424293205031395,
+            "iou": 0.5914854098109975,
+            "precision": 0.7474583986909806,
+            "recall": 0.7401296834827061,
+            "hd95": 4.558599531870961,
+            "hd95_valid_cases": 28
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 12,
+            "dice": 0.722874930636284,
+            "iou": 0.567061965936133,
+            "precision": 0.7090666498810833,
+            "recall": 0.7391989741711084,
+            "hd95": 4.960566872705457,
+            "hd95_valid_cases": 12
+          },
+          "large_ge_10pct": {
+            "cases": 16,
+            "dice": 0.757095112903281,
+            "iou": 0.6098029927171462,
+            "precision": 0.7762522102984033,
+            "recall": 0.7408277154664044,
+            "hd95": 4.257124026245088,
+            "hd95_valid_cases": 16
+          }
+        },
+        "by_category": {
+          "vessel_cross_center": {
+            "cases": 28,
+            "dice": 0.7424293205031395,
+            "iou": 0.5914854098109975,
+            "precision": 0.7474583986909806,
+            "recall": 0.7401296834827061,
+            "hd95": 4.558599531870961,
+            "hd95_valid_cases": 28
+          }
+        },
+        "duration_seconds": 1.8267268002964556,
+        "manifest_sha256": "9c0a3f9e5840784a548174921694d9d590ae08fd75c0b7eade883081e7c17a62"
+      },
+      "medsam_ft": {
+        "cases": 28,
+        "dice": 0.5955092035652744,
+        "iou": 0.42477701308616833,
+        "precision": 0.6029940719368451,
+        "recall": 0.5946528365426185,
+        "hd95": 8.062342638029845,
+        "hd95_valid_cases": 28,
+        "model": "medsam_tiled",
+        "threshold": 0.5,
+        "prompt_protocol": "image-only-fixed-tiles",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/chase_db1/medsam_ft/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 28,
+            "dice": 0.5955092035652744,
+            "iou": 0.42477701308616833,
+            "precision": 0.6029940719368451,
+            "recall": 0.5946528365426185,
+            "hd95": 8.062342638029845,
+            "hd95_valid_cases": 28
+          },
+          "positive_all": {
+            "cases": 28,
+            "dice": 0.5955092035652744,
+            "iou": 0.42477701308616833,
+            "precision": 0.6029940719368451,
+            "recall": 0.5946528365426185,
+            "hd95": 8.062342638029845,
+            "hd95_valid_cases": 28
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 12,
+            "dice": 0.5875940520342049,
+            "iou": 0.41672413106057093,
+            "precision": 0.558907801650183,
+            "recall": 0.6213961941568557,
+            "hd95": 8.82928222248271,
+            "hd95_valid_cases": 12
+          },
+          "large_ge_10pct": {
+            "cases": 16,
+            "dice": 0.6014455672135762,
+            "iou": 0.4308166746053663,
+            "precision": 0.6360587746518419,
+            "recall": 0.5745953183319407,
+            "hd95": 7.4871379496901955,
+            "hd95_valid_cases": 16
+          }
+        },
+        "by_category": {
+          "vessel_cross_center": {
+            "cases": 28,
+            "dice": 0.5955092035652744,
+            "iou": 0.42477701308616833,
+            "precision": 0.6029940719368451,
+            "recall": 0.5946528365426185,
+            "hd95": 8.062342638029845,
+            "hd95_valid_cases": 28
+          }
+        },
+        "duration_seconds": 240.51377730024979,
+        "manifest_sha256": "9c0a3f9e5840784a548174921694d9d590ae08fd75c0b7eade883081e7c17a62",
+        "dataset": "drive",
+        "full_image": false,
+        "tile_size": 256,
+        "tile_stride": 192,
+        "inference_inputs": "image only; fixed automatic box prompts",
+        "checkpoint": "outputs/medsam_finetuned/drive/best.pth",
+        "checkpoint_sha256": "b594d9cd2b7cb97b287fff6f7cb142e1e9d3f394a34f81234897f650a73d52e6",
+        "threshold_source": "validation only",
+        "test_labels_used_for_prompts": false
+      },
+      "medsam_box": {
+        "cases": 28,
+        "dice": 0.18131187489116024,
+        "iou": 0.09983402564205761,
+        "precision": 0.10031873296668259,
+        "recall": 0.9544254100219237,
+        "hd95": 45.49510206890214,
+        "hd95_valid_cases": 28,
+        "model": "medsam",
+        "threshold": 0.5,
+        "prompt_protocol": "oracle-box-from-test-mask",
+        "averaging": "per-image macro average",
+        "split_groups": 14,
+        "evaluation_region": "FOV where supplied, otherwise full image",
+        "metrics_csv": "outputs/chase_db1/medsam/per_case_metrics.csv",
+        "evaluation_size": 256,
+        "hd95_unit": "resized pixels",
+        "stratified_by_size": {
+          "all": {
+            "cases": 28,
+            "dice": 0.18131187489116024,
+            "iou": 0.09983402564205761,
+            "precision": 0.10031873296668259,
+            "recall": 0.9544254100219237,
+            "hd95": 45.49510206890214,
+            "hd95_valid_cases": 28
+          },
+          "positive_all": {
+            "cases": 28,
+            "dice": 0.18131187489116024,
+            "iou": 0.09983402564205761,
+            "precision": 0.10031873296668259,
+            "recall": 0.9544254100219237,
+            "hd95": 45.49510206890214,
+            "hd95_valid_cases": 28
+          },
+          "empty_normal": {
+            "cases": 0
+          },
+          "micro_lt_3pct": {
+            "cases": 0
+          },
+          "small_3_to_10pct": {
+            "cases": 12,
+            "dice": 0.1619288882412101,
+            "iou": 0.08816050191477058,
+            "precision": 0.08855313446691336,
+            "recall": 0.9547896473660648,
+            "hd95": 48.38064261837578,
+            "hd95_valid_cases": 12
+          },
+          "large_ge_10pct": {
+            "cases": 16,
+            "dice": 0.19584911487862286,
+            "iou": 0.10858916843752284,
+            "precision": 0.10914293184150953,
+            "recall": 0.954152232013818,
+            "hd95": 43.33094665679691,
+            "hd95_valid_cases": 16
+          }
+        },
+        "by_category": {
+          "vessel_cross_center": {
+            "cases": 28,
+            "dice": 0.18131187489116024,
+            "iou": 0.09983402564205761,
+            "precision": 0.10031873296668259,
+            "recall": 0.9544254100219237,
+            "hd95": 45.49510206890214,
+            "hd95_valid_cases": 28
+          }
+        },
+        "duration_seconds": 24.817490700166672,
+        "manifest_sha256": "9c0a3f9e5840784a548174921694d9d590ae08fd75c0b7eade883081e7c17a62"
+      }
+    }
+  },
+  "anti_overfitting_study": {
+    "generated_at_epoch": 1797994594.2235746,
+    "duration_seconds": 2778.3712420999072,
+    "monuseg_official_51_summary": {
+      "train_patients": 31,
+      "val_patients": 6,
+      "official_test_patients": 14,
+      "total_256_patches": 816,
+      "official_test_256_patches": 224
+    },
+    "retinal_cross_center_summary": {
+      "source_train": "DRIVE (14 train / 3 val / 3 in-domain test)",
+      "external_zeroshot_test": "CHASE_DB1 (28 bilateral fundus images across 14 UK subjects, 0 target labels used)"
+    },
+    "busi_label_efficiency": {
+      "0pct_unsupervised": {
+        "train_images": 0,
+        "otsu_enhanced": 32.62
+      },
+      "100pct": {
+        "train_images": 546,
+        "unet": 65.37,
+        "swin_unet": 68.73,
+        "transunet": 77.51,
+        "medsam_ft": 67.33
+      },
+      "20pct": {
+        "train_images": 108,
+        "unet": 51.63,
+        "swin_unet": 17.09,
+        "transunet": 70.27,
+        "medsam_ft": 54.82
+      },
+      "50pct": {
+        "train_images": 273,
+        "unet": 63.83,
+        "swin_unet": 59.13,
+        "transunet": 69.34,
+        "medsam_ft": 61.8
+      }
+    },
+    "generalization_gaps": [
+      {
+        "dataset": "monuseg",
+        "model": "unet",
+        "best_epoch": 34,
+        "epochs_ran": 36,
+        "train_dice": 84.57,
+        "val_dice": 82.75,
+        "test_dice": 80.19,
+        "train_test_gap": 4.38,
+        "val_test_gap": 2.56,
+        "external_zeroshot_dice": null
+      },
+      {
+        "dataset": "monuseg",
+        "model": "swin_unet",
+        "best_epoch": 25,
+        "epochs_ran": 36,
+        "train_dice": 84.91,
+        "val_dice": 82.73,
+        "test_dice": 83.27,
+        "train_test_gap": 1.64,
+        "val_test_gap": -0.54,
+        "external_zeroshot_dice": null
+      },
+      {
+        "dataset": "monuseg",
+        "model": "transunet",
+        "best_epoch": 13,
+        "epochs_ran": 24,
+        "train_dice": 84.51,
+        "val_dice": 83.33,
+        "test_dice": 79.31,
+        "train_test_gap": 5.2,
+        "val_test_gap": 4.02,
+        "external_zeroshot_dice": null
+      },
+      {
+        "dataset": "drive",
+        "model": "unet",
+        "best_epoch": 35,
+        "epochs_ran": 42,
+        "train_dice": 77.97,
+        "val_dice": 78.69,
+        "test_dice": 74.7,
+        "train_test_gap": 3.27,
+        "val_test_gap": 3.99,
+        "external_zeroshot_dice": 69.54
+      },
+      {
+        "dataset": "drive",
+        "model": "swin_unet",
+        "best_epoch": 12,
+        "epochs_ran": 24,
+        "train_dice": 78.76,
+        "val_dice": 77.6,
+        "test_dice": 76.4,
+        "train_test_gap": 2.36,
+        "val_test_gap": 1.2,
+        "external_zeroshot_dice": 74.5
+      },
+      {
+        "dataset": "drive",
+        "model": "transunet",
+        "best_epoch": 13,
+        "epochs_ran": 25,
+        "train_dice": 78.72,
+        "val_dice": 78.1,
+        "test_dice": 76.33,
+        "train_test_gap": 2.39,
+        "val_test_gap": 1.77,
+        "external_zeroshot_dice": 74.24
+      },
+      {
+        "dataset": "busi",
+        "model": "unet",
+        "best_epoch": 36,
+        "epochs_ran": 45,
+        "train_dice": 70.95,
+        "val_dice": 71.73,
+        "test_dice": 65.37,
+        "train_test_gap": 5.58,
+        "val_test_gap": 6.36,
+        "external_zeroshot_dice": null
+      },
+      {
+        "dataset": "busi",
+        "model": "swin_unet",
+        "best_epoch": 40,
+        "epochs_ran": 42,
+        "train_dice": 80.77,
+        "val_dice": 73.24,
+        "test_dice": 68.73,
+        "train_test_gap": 12.04,
+        "val_test_gap": 4.51,
+        "external_zeroshot_dice": null
+      },
+      {
+        "dataset": "busi",
+        "model": "transunet",
+        "best_epoch": 42,
+        "epochs_ran": 42,
+        "train_dice": 88.99,
+        "val_dice": 80.06,
+        "test_dice": 77.51,
+        "train_test_gap": 11.48,
+        "val_test_gap": 2.55,
+        "external_zeroshot_dice": null
+      }
+    ]
+  }
+}

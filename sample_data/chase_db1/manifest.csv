@@ -1,0 +1,3 @@
+image,mask,case_id,split,category,roi
+sample_data/chase_db1/images/Image_01L.png,sample_data/chase_db1/masks/Image_01L.png,chase_patient_01,test,vessel_cross_center,sample_data/chase_db1/fov/Image_01L.png
+sample_data/chase_db1/images/Image_10L.png,sample_data/chase_db1/masks/Image_10L.png,chase_patient_10,test,vessel_cross_center,sample_data/chase_db1/fov/Image_10L.png

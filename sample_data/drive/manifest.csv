@@ -1,0 +1,3 @@
+image,mask,case_id,split,category,roi
+sample_data/drive/images/drive_35.png,sample_data/drive/masks/drive_35.png,drive_35,test,vessel,sample_data/drive/fov/drive_35.png
+sample_data/drive/images/drive_23.png,sample_data/drive/masks/drive_23.png,drive_23,test,vessel,sample_data/drive/fov/drive_23.png
